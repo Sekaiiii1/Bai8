@@ -16,7 +16,7 @@ Base.metadata.create_all(bind=engine)            # Tự động tạo bảng sum
 templates = Jinja2Templates(directory="templates")      # Trỏ thư mục chứa giao diện HTML
 
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")       # Khóa API lấy từ Google AI Studio
-LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.8-flash")      # Tên model Gemini sử dụng
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-elite")      # Tên model Gemini sử dụng
 LLM_API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{LLM_MODEL}:generateContent"
 
 
