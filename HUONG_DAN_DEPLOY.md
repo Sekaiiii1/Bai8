@@ -1,4 +1,4 @@
-﻿# Bài 8 - Triển khai FastAPI + Gemini + PostgreSQL lên Vercel
+# Bài 8 - Triển khai FastAPI + Gemini + PostgreSQL lên Vercel
 
 Bài này đóng gói nguyên mã nguồn Bài 7 trong thư mục `Bai8`, thêm cấu hình Vercel và quy tắc Git để không đưa thông tin bí mật lên GitHub. Ứng dụng dùng Gemini để tóm tắt, lưu tác vụ trong Supabase PostgreSQL và triển khai FastAPI lên Vercel.
 
@@ -26,7 +26,7 @@ notepad .env
 ```text
 DATABASE_URL=postgresql://postgres.PROJECT_REF:DATABASE_PASSWORD@POOLER_HOST:6543/postgres
 LLM_API_KEY=YOUR_GEMINI_API_KEY
-LLM_MODEL=gemini-2.5-flash
+LLM_MODEL=gemini-3.8-flash
 ```
 
 Tạo môi trường ảo, cài thư viện và chạy ứng dụng:
@@ -81,7 +81,7 @@ Nếu đã tạo GitHub repository có README hoặc file khác, hãy làm theo 
    | --- | --- |
    | `DATABASE_URL` | URI Supabase Transaction Pooler đã kiểm tra, cổng `6543` |
    | `LLM_API_KEY` | API key Gemini của bạn |
-   | `LLM_MODEL` | `gemini-2.5-flash` |
+   | `LLM_MODEL` | `gemini-3.8-flash` |
 
 5. Chọn **Deploy**. Khi hoàn tất, mở deployment URL dạng `https://<ten-du-an>.vercel.app`.
 

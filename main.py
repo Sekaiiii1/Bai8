@@ -1,4 +1,4 @@
-﻿import os                                        # Đọc biến môi trường từ file .env
+import os                                        # Đọc biến môi trường từ file .env
 import requests                                  # Gửi HTTP POST gọi Google Gemini API
 from dotenv import load_dotenv                   # Nạp cấu hình bí mật từ file .env
 from fastapi import BackgroundTasks, Depends, FastAPI, Form, Request
@@ -16,7 +16,7 @@ Base.metadata.create_all(bind=engine)            # Tự động tạo bảng sum
 templates = Jinja2Templates(directory="templates")      # Trỏ thư mục chứa giao diện HTML
 
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")       # Khóa API lấy từ Google AI Studio
-LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash")      # Tên model Gemini sử dụng
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.8-flash")      # Tên model Gemini sử dụng
 LLM_API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{LLM_MODEL}:generateContent"
 
 
@@ -51,7 +51,7 @@ def create_task(
         payload = {                               # Đóng gói dữ liệu gửi lên Google Gemini API
             "systemInstruction": {"parts": [{"text": "Bạn là trợ lý học tập. Ưu tiên tiếng Việt, ngắn gọn."}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2048},
+            "generationConfig": {"maxOutputTokens": 2048},
         }
         headers = {"Content-Type": "application/json", "x-goog-api-key": LLM_API_KEY}  # Gắn API Key
 
@@ -63,6 +63,13 @@ def create_task(
             texts = [p.get("text") for p in parts if p.get("text")]     # Gom các đoạn chữ lại
             result = "\n".join(texts).strip() or "Gemini không trả về nội dung."
             status = "done"                        # Đánh dấu hoàn thành
+        except requests.HTTPError as e:
+            try:
+                detail = res.json().get("error", {}).get("message", "")
+            except ValueError:
+                detail = ""
+            detail = detail or str(e)
+            result, status = f"Lỗi gọi Gemini (HTTP {res.status_code}): {detail[:500]}", "failed"
         except Exception as e:
             result, status = f"Lỗi gọi Gemini: {e}", "failed"    # Ghi nhận lỗi nếu gọi API thất bại
 
